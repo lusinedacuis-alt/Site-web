@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accueil</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="photo.html">Quelques photos de projet</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <h1>Comment créer un quiz mathématiques en python.</h1>
+  <p>C'est une petite quiz de calcul avec des réponses multiples.</p>
+    <h2> Exemple de Code Python :</h2>
+    <pre><code>
+import tkinter as tk
+from tkinter import messagebox
+import random
+
+# Générer 100 questions exemple
+questions = []
+for i in range(1, 101):
+    questions.append((
+        f"Question {i} : Quel est le résultat de {i} + {i} ?",
+        [str(i+i-1), str(i+i), str(i+i+1), str(i+i+2)],
+        str(i+i)
+    ))
+
+random.shuffle(questions)
+
+current_question = 0
+score = 0
+
+def check_answer(selected, button):
+    global current_question, score
+    correct_answer = questions[current_question][2]
+    if selected == correct_answer:
+        score += 1
+        button.config(bg="green")
+    else:
+        button.config(bg="red")
+        for btn, option in zip(buttons, questions[current_question][1]):
+            if option == correct_answer:
+                btn.config(bg="green")
+    root.after(500, next_question)
+
+def next_question():
+    global current_question
+    current_question += 1
+    if current_question < len(questions):
+        show_question()
+    else:
+        messagebox.showinfo("Quiz terminé", f"Votre score est {score}/{len(questions)}")
+        root.destroy()
+
+def show_question():
+    question_label.config(text=questions[current_question][0])
+    score_label.config(text=f"Score : {score} | Question {current_question+1}/{len(questions)}")
+    for i, option in enumerate(questions[current_question][1]):
+        buttons[i].config(text=option, bg="#f0f0f0", command=lambda opt=option, btn=buttons[i]: check_answer(opt, btn))
+
+root = tk.Tk()
+root.title("Quiz Python Coloré")
+root.geometry("550x400")
+root.config(bg="#ccf2ff")
+
+score_label = tk.Label(root, text="", font=("Arial", 14, "bold"), bg="#ccf2ff", fg="#3333ff")
+score_label.pack(pady=10)
+
+question_label = tk.Label(root, text="", font=("Arial", 16), wraplength=500, bg="#ccf2ff", fg="#000066")
+question_label.pack(pady=20)
+
+buttons = []
+for _ in range(4):
+    btn = tk.Button(root, text="", font=("Arial", 14), width=30, height=2, bg="#f0f0f0")
+    btn.pack(pady=5)
+    buttons.append(btn)
+
+show_question()
+root.mainloop()
+    </code></pre>
+<h3>- comment fonctionne le code.</h3>
+<p>1- Création des questions :
+Ici, nous avons généré automatiquement 100 questions mathématiques simples. Tu peux remplacer ces questions par tes propres questions.</p>
+<p>2- Affichage de la question et des options :
+Chaque question apparaît avec 4 boutons.</p>
+<p>3- Vérification des réponses :
+Si l’utilisateur clique sur la bonne réponse, le bouton devient vert.
+Sinon, le bouton devient rouge et la bonne réponse devient verte.</p>
+<p>4- Score en direct :
+Le score et le numéro de question sont affichés en haut et se mettent à jour après chaque réponse.</p>
+<p>5- Fin du quiz :
+Quand toutes les questions sont répondues, une fenêtre apparaît avec le score final.</p>
+
+<h4>Quelques photos du projet.</h4>
+<img src="https://i.postimg.cc/y6vXjYhS/Screenshot-20260219-111500.png" width"240" height="240"><br>
+<img src="https://i.postimg.cc/XYyfnfRV/Screenshot-20260219-111539.png" width"240" height="240"><br>
+<img src="https://i.postimg.cc/FRGcTDL3/Screenshot-20260219-111608.png" width"240" height="240">
+  </main>
+  <footer>
+  <p>© 2026 Codex - Tous droits réservés</p>
+</footer>
+</body>
+</html>
